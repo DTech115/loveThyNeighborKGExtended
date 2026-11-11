@@ -35,7 +35,7 @@ function getShoppingEntry($entryid)
     $con = null;
     try {
         $con = connect();
-        $query = "SELECT `customer_id`, `scale_weight`, `cart_applied`, `total_weight`, `household_count`, `entry_date` FROM `shopping_active` WHERE `entry_id` = ?";
+        $query = "SELECT `customer_id`, `scale_weight`, `cart_applied`, `total_weight`, `household_count`, `entry_date` FROM `shopping` WHERE `entry_id` = ?";
         $stmt = $con->prepare($query);
         $stmt->bind_param("i", $entryid);
         $stmt->execute();
@@ -57,7 +57,7 @@ function updateShoppingEntry($entryid, $customerid, $scaleweight, $cartapplied, 
     $con = null;
     try {
         $con = connect();
-        $query = "UPDATE `shopping` SET `customer_id` = ?, `scale_weight` = ?, `cart_applied` = ?, `household_count` = ? WHERE `entry_id` = ? AND `deleted_at` IS NULL";
+        $query = "UPDATE `shopping` SET `customer_id` = ?, `scale_weight` = ?, `cart_applied` = ?, `household_count` = ? WHERE `entry_id` = ?";
         $stmt = $con->prepare($query);
         $scale = (string)$scaleweight;
         $cart = (string)$cartapplied;

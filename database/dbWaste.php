@@ -34,7 +34,7 @@ function getWasteEntry($entryid)
     $con = null;
     try {
         $con = connect();
-        $query = "SELECT `waste_type`, `scale_weight`, `cart_applied`, `total_weight`, `entry_date` FROM `waste_active` WHERE `entry_id` = ?";
+        $query = "SELECT `waste_type`, `scale_weight`, `cart_applied`, `total_weight`, `entry_date` FROM `waste` WHERE `entry_id` = ?";
         $stmt = $con->prepare($query);
         $stmt->bind_param("i", $entryid);
         $stmt->execute();
@@ -56,7 +56,7 @@ function updateWaste($entryid, $wastetype, $scaleweight, $cartapplied)
     $con = null;
     try {
         $con = connect();
-        $query = "UPDATE `waste` SET `waste_type` = ?, `scale_weight` = ?, `cart_applied` = ? WHERE `entry_id` = ? AND `deleted_at` IS NULL";
+        $query = "UPDATE `waste` SET `waste_type` = ?, `scale_weight` = ?, `cart_applied` = ? WHERE `entry_id` = ?";
         $stmt = $con->prepare($query);
         $scale = (string)$scaleweight;
         $cart = (string)$cartapplied;
