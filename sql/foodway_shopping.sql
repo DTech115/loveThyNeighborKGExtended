@@ -8,7 +8,6 @@ CREATE TABLE `shopping` (
   `cart_applied`    DECIMAL(8,2) NOT NULL DEFAULT 0,
   `total_weight`    DECIMAL(8,2) GENERATED ALWAYS AS (`scale_weight` - `cart_applied`) STORED,
   `household_count` INT NOT NULL DEFAULT 1,
-  `deleted_at`      DATETIME NULL DEFAULT NULL,
   PRIMARY KEY (`entry_id`),
   KEY `idx_shopping_date` (`entry_date`),
   KEY `idx_shopping_customer` (`customer_id`),
@@ -17,10 +16,3 @@ CREATE TABLE `shopping` (
   CONSTRAINT `chk_no_negative_total` CHECK (`scale_weight` >= `cart_applied`),
   CONSTRAINT `chk_household_min`     CHECK (`household_count` >= 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- Reports and CSV export should read from this, so soft-deleted rows never count.
-CREATE VIEW `shopping_active` AS
-SELECT `entry_id`, `entry_date`, `customer_id`, `scale_weight`, `cart_applied`,
-       `total_weight`, `household_count`
-FROM `shopping`
-WHERE `deleted_at` IS NULL;
