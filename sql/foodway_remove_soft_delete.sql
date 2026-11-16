@@ -1,6 +1,4 @@
--- Foodway: remove the soft-delete feature (the deleted_at columns and the _active views)
--- Run this once on the existing database. Every saved entry is kept.
--- Run the steps one at a time in phpMyAdmin's SQL tab, starting with STEP 1 by itself.
+-- Foodway removing soft delete stuff if uploaded schema
 
 -- STEP 1: look first.
 -- If either count is above 0, those entries are hidden right now and will REAPPEAR in every

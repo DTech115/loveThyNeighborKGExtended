@@ -1,5 +1,4 @@
--- Foodway In-House Use schema (food out: requisitioned for LTN, mostly water)
--- Target: MariaDB 10.4+ (phpMyAdmin import-ready)
+-- Foodway In-House Use schema
 
 CREATE TABLE `in_house_use` (
   `entry_id`        INT NOT NULL AUTO_INCREMENT,

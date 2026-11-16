@@ -1,5 +1,5 @@
 <?php
-// DT Nesimi 
+// Diti Nesimi 
 // page for in-house use [food out]
 ob_start();
 if (session_status() === PHP_SESSION_NONE) {
