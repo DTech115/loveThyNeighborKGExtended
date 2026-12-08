@@ -1,15 +1,8 @@
 <?php
-/*
- * purpose: to manage the functions necessary to interact with the donations_retail table in the
- *  database for LTN (Foodway: donations from retail stores, food in)
- */
-
 include_once('dbinfo.php');
 
-/* adds one retail donation.
- * returns the new entry_id, or false if the entry was not saved.
- * total_weight is calculated by the database (scale weight minus cart), so it is not passed in.
- */
+// adds one retail donation. returns the new entry_id, or false if the entry was not saved.
+// total_weight is calculated by the database (scale weight minus cart), so it is not passed in.
 function addDonationRetail($store, $category, $scaleweight, $cartapplied)
 {
     $con = null;
@@ -33,10 +26,9 @@ function addDonationRetail($store, $category, $scaleweight, $cartapplied)
     }
 }
 
-/* gets one retail donation.
- * returns an array with the entry's columns (retail_store, category, scale_weight, cart_applied,
- * total_weight, entry_date), or null if there is no such entry.
- */
+// gets one retail donation.
+// returns an array with the entry's columns (retail_store, category, scale_weight, cart_applied,
+// total_weight, entry_date), or null if there is no entry.
 function getDonationRetailEntry($entryid)
 {
     $con = null;
@@ -58,9 +50,8 @@ function getDonationRetailEntry($entryid)
     }
 }
 
-/* overwrites one existing retail donation in place, so editing never creates a duplicate.
- * returns true if the update ran, false if not.
- */
+// overwrites one existing retail donation in place, so editing never creates a duplicate.
+// returns true if the update ran, false if not.
 function updateDonationRetail($entryid, $store, $category, $scaleweight, $cartapplied)
 {
     $con = null;

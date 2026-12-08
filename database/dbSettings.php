@@ -4,10 +4,9 @@
 
 include_once('dbinfo.php');
 
-/* gets the choices for one dropdown, in the order they should be shown.
- * $listkey is 'retail_store' or 'retail_category'.
- * returns an array of labels (empty if there are none or the lookup failed).
- */
+// gets the choices for one dropdown, in the order they should be shown
+// $listkey is 'retail_store' or 'retail_category'
+// returns an array of labels [empty if there are none or the lookup failed]
 function getSettingOptions($listkey)
 {
     $con = null;
