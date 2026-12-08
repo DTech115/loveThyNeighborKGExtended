@@ -3,10 +3,10 @@
 CREATE TABLE `donations_retail` (
     `entry_id`        INT NOT NULL AUTO_INCREMENT,
     `entry_date`      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    `retail_store`    VARCHAR(100) NOT NULL
-    `category`        VARCHAR(100) NOT NULL
-    `scale_weight`    DECIMAL(8,2) NOT NULL
-    `cart_applied`    DECIMAL(8,2) NOT NULL DEFAULT 0
+    `retail_store`    VARCHAR(100) NOT NULL,
+    `category`        VARCHAR(100) NOT NULL,
+    `scale_weight`    DECIMAL(8,2) NOT NULL,
+    `cart_applied`    DECIMAL(8,2) NOT NULL DEFAULT 0,
     `total_weight`    DECIMAL(8,2) GENERATED ALWAYS AS (`scale_weight` - `cart_applied`) STORED,
     PRIMARY KEY (`entry_id`),
     KEY `idx_donations_retail_date` (`entry_date`),
