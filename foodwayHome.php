@@ -24,8 +24,10 @@ require_once('header.php');
     <!-- TWO columns for Food Out & Food In -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-5xl">
     
-
+        <!-- ======================================= -->
         <!-- left column for Food Out -->
+        <!-- ======================================= -->
+
         <div class="flex flex-col items-center gap-8">
             <h2 class="text-3xl font-bold text-center">Food Out</h2>
 
@@ -92,13 +94,15 @@ require_once('header.php');
 
         </div>
 
+        <!-- ======================================= -->
         <!-- right column for Food In -->
+        <!-- ======================================= -->
+
         <div class="flex flex-col items-center gap-8">
             <h2 class="text-3xl font-bold text-center">Food In</h2>
 
-            <!-- add more buttons here -->
-             <!-- retail donation -->
-            <a href="foodwayHome.php"
+            <!-- retail donation -->
+            <a href="foodwayDonationsRetail.php"
                 class="group isolate relative flex w-72 min-h-28 items-center justify-center
                 overflow-hidden whitespace-normal break-words px-6 py-6
                     text-center text-3xl font-bold text-white
