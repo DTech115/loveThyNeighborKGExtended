@@ -160,6 +160,10 @@ require_once('header.php');
             <span class="relative">Purchased by LTN</span>
             </a>
     </div>
+    <a href="foodwaySettings.php" aria-label="Settings" title="Settings"
+        style="position:fixed; left:24px; bottom:24px; width:64px; height:64px; display:flex; align-items:center; justify-content:center; background:#fff; border:2px solid #d1d5db; border-radius:50%; box-shadow:0 2px 6px rgba(0,0,0,.15);">
+            <img src="images/settings.png" alt="" style="width:36px; height:36px;">
+    </a>
     </main>
 </div>
 </body>
