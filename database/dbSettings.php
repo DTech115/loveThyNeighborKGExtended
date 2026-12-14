@@ -124,7 +124,7 @@ function addSettingOption($listkey, $label) {
 }
 
 // removes a choice from a dropdown's list. entries already saved keep their text, so nothing else changes
-// returns true if the removal ran, false if not
+// returns true if the removal ran, 'denied' if the database account is not allowed to delete, false if it failed
 function removeSettingOption($optionid, $listkey) {
     $con = null;
     try {
@@ -136,6 +136,9 @@ function removeSettingOption($optionid, $listkey) {
         return true;
     } catch (Throwable $e) {
         error_log('Foodway removeSettingOption failed: ' . $e->getMessage());
+        if ($e instanceof mysqli_sql_exception && in_array((int)$e->getCode(), [1142, 1044], true)) {
+            return 'denied'; // the database account has no DELETE permission
+        }
         return false;
     } finally {
         if ($con instanceof mysqli) {
