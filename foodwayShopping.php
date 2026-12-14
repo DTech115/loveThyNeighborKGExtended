@@ -198,7 +198,7 @@ require_once('header.php');
                     <div class="flex gap-3">
                         <button type="button" data-cart="yes"
                                 class="cart flex-1 h-20 text-2xl font-bold rounded-2xl border-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-700">
-                            Yes, cart [&minus;<?= (int)$cartWeight ?> lbs]</button>
+                            Yes, cart [&minus;<?= (float)$cartWeight ?> lbs]</button>
                         <button type="button" data-cart="no"
                                 class="cart flex-1 h-20 text-2xl font-bold rounded-2xl border-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-700">
                             No cart</button>
