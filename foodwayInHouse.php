@@ -5,9 +5,10 @@ ob_start();
 if (session_status() === PHP_SESSION_NONE) {
     session_start(); // remembers which entries this browser saved, for the previous entry button
 }
+require_once(__DIR__ . '/database/dbSettings.php');
 require_once(__DIR__ . '/database/dbInHouse.php');
 
-$cartWeight = 56; // lbs, will eventually have option to change
+$cartWeight = (float)getSetting('cart_weight', '56'); // lbs
 $self     = strtok($_SERVER['REQUEST_URI'], '?');
 $notice   = null;   // [ 'ok' | 'error', message ]
 $editId   = null;   // entry_id being edited, or null for a new entry

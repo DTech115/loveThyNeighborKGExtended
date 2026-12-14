@@ -5,9 +5,10 @@ ob_start();
 if (session_status() === PHP_SESSION_NONE) {
     session_start(); // remembers which entries this browser saved, for the previous entry button
 }
+require_once(__DIR__ . '/database/dbSettings.php');
 require_once(__DIR__ . '/database/dbWaste.php');
 
-$cartWeight = 56; // lbs, will eventually have option to change
+$cartWeight = (float)getSetting('cart_weight', '56'); // lbs
 $wasteTypes = ['pig_food' => 'Pig food', 'trash' => 'Trash']; // value saved => label shown
 $self     = strtok($_SERVER['REQUEST_URI'], '?');
 $notice   = null;   // [ 'ok' | 'error', message ]
