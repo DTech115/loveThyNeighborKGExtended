@@ -9,15 +9,15 @@ require_once(__DIR__ . '/database/dbSettings.php');
 require_once(__DIR__ . '/database/dbDonationsRetail.php');
 
 $cartWeight = (float)getSetting('cart_weight', '56'); // lbs
-$self     = strtok($_SERVER['REQUEST_URI'], '?');
-$notice   = null;   // [ 'ok' | 'error', message ]
-$editId   = null;   // entry_id being edited, or null for a new entry
+$self = strtok($_SERVER['REQUEST_URI'], '?');
+$notice = null;   // [ 'ok' | 'error', message ]
+$editId = null;   // entry_id being edited, or null for a new entry
 $editInfo = '';
-$start    = null;   // weight & cart the form opens with. an earlier entry or what was typed before a failed save
-$text     = ['store' => '', 'category' => '']; // what the two dropdowns open with
+$start = null;   // weight & cart the form opens with. an earlier entry or what was typed before a failed save
+$text = ['store' => '', 'category' => '']; // what the two dropdowns open with
 
 // the choices for both dropdowns come from Settings
-$stores     = getSettingOptions('retail_store');
+$stores = getSettingOptions('retail_store');
 $categories = getSettingOptions('retail_category');
 
 // entries this browser session has saved, oldest first. prev/newer walk this list, & only
