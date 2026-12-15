@@ -11,13 +11,13 @@
 
 
 -- 1. How much food did we receive each month?
--- Only retail donations exist so far. When more Food In pages are added, put their tables
--- in the spot marked below
 SELECT DATE_FORMAT(entry_date, '%Y-%m') AS month,
     SUM(total_weight) AS lbs_received
 FROM (
     SELECT entry_date, total_weight FROM donations_retail
-    -- UNION ALL SELECT entry_date, total_weight FROM [the next Food In table here]
+    UNION ALL SELECT entry_date, total_weight FROM FRFB
+    UNION ALL SELECT entry_date, total_weight FROM donations_from
+    UNION ALL SELECT entry_date, total_weight FROM purchased_ltn
 ) AS food_in
 GROUP BY month
 ORDER BY month;
